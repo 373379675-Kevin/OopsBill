@@ -1,0 +1,225 @@
+/* The editor uses the game's receipt for live pricing feedback. */
+.work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(292px, 30%);
+  align-items: start;
+  gap: clamp(20px, 3vw, 42px);
+}
+.workshop .bill {
+  position: sticky;
+  top: 16px;
+}
+.workshop .bill h2 {
+  font-size: 21px;
+}
+.workshop .bill strong {
+  white-space: nowrap;
+}
+.work-mode {
+  padding-bottom: 17px;
+  border-bottom: 1px dashed var(--line);
+  margin-bottom: 20px;
+}
+.work-save svg {
+  color: var(--green);
+}
+.workshop .tabs button {
+  padding: 8px 14px;
+}
+.work-fields label,
+.work-fields input,
+.work-fields textarea {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.work-fields :is(input, textarea):invalid {
+  border-color: var(--accent);
+}
+.work-fields .work-code {
+  min-height: 65vh;
+  font: 13px/1.65 var(--mono);
+  tab-size: 2;
+}
+.work-set,
+.work-option,
+.work-rule,
+.work-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+  margin-top: 15px;
+}
+.work-prices,
+.work-pair {
+  display: grid;
+  grid-template-columns: 2fr minmax(110px, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+.work-prices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.work-prices input {
+  font-family: var(--mono);
+}
+.work-rounds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 26px 0 14px;
+  scroll-margin: 16px;
+}
+.work-rounds button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 11px;
+  border-top: 4px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.work-rounds button span:last-child {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.work-rounds button:hover {
+  background: var(--paper);
+}
+.work-rounds button.active {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--red);
+}
+.work-option {
+  padding: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.work-option .tag {
+  background: var(--ink);
+  color: white;
+}
+.work-option .mono {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.work-option details {
+  padding: 10px 0 0;
+  font-size: 14px;
+}
+.work-ids {
+  margin-top: 10px;
+  line-height: 1.9;
+}
+.work-ids code {
+  color: var(--accent);
+  font: 600 12px var(--mono);
+}
+.work-rule {
+  background: var(--white);
+  padding: 12px 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  gap: 9px;
+}
+.work-errors {
+  color: var(--accent);
+  background: var(--tint);
+  padding: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.work-errors ul {
+  margin: 6px 0 0;
+  padding-left: 17px;
+}
+.work-errors li + li {
+  margin-top: 6px;
+}
+.work-actions {
+  gap: 9px;
+  margin-top: 20px;
+}
+.workshop .work-jump {
+  display: none;
+}
+.workshop .work-confirm {
+  max-width: 430px;
+}
+@media (max-height: 720px) {
+  .workshop .bill {
+    position: static;
+  }
+}
+@media (max-width: 860px) {
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workshop .bill {
+    position: static;
+  }
+  .workshop .panel {
+    padding: 18px;
+  }
+  .work-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workshop .work-jump {
+    display: inline-flex;
+    color: var(--accent);
+    margin: 6px 0;
+  }
+  .work-mode {
+    margin-bottom: 0;
+    padding-bottom: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .workshop .panel,
+  .work-option {
+    padding: 13px;
+  }
+  .work-fields label {
+    font-size: 13px;
+  }
+  .work-fields input,
+  .work-fields textarea {
+    font-size: 16px;
+  }
+  .work-prices {
+    gap: 7px;
+  }
+  .work-prices input:not([type='checkbox']) {
+    padding: 10px 6px;
+  }
+  .work-pair,
+  .work-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .workshop .tabs button {
+    padding: 7px 10px;
+  }
+  .work-rounds {
+    gap: 4px;
+  }
+  .work-rounds button {
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+  .workshop .btn {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .workshop .head .inline {
+    gap: 7px;
+  }
+  .work-rule {
+    padding: 10px;
+  }
+}
