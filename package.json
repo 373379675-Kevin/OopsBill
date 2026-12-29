@@ -1,0 +1,19 @@
+{
+  "name": "oopsbill",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "A playable consumer decision benchmark for humans and agents",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node tools/build.mjs",
+    "start": "node tools/serve.mjs",
+    "bench": "node tools/bench.mjs",
+    "train": "node tools/train.mjs",
+    "test:browser": "node tools/local-check.cjs"
+  },
+  "license": "AGPL-3.0-only"
+}
